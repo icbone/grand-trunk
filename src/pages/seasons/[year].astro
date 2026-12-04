@@ -84,6 +84,14 @@ const hasFacts = Boolean(d.league || d.division || d.record || d.gm || d.captain
       </ul>
     </>
   )}
+  {d.albums.length > 0 && (
+    <>
+      <h2>Photos</h2>
+      <ul class="plain highlights">
+        {d.albums.map((a) => <li class="card"><a href={a.url}>{a.title}</a>{a.note && <> · {a.note}</>}</li>)}
+      </ul>
+    </>
+  )}
   {d.roster.length > 0 && (
     <>
       <h2>Roster</h2>
